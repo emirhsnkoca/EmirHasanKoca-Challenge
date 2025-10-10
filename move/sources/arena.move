@@ -37,7 +37,7 @@ public fun create_arena(hero: Hero, ctx: &mut TxContext) {
     // TODO: Use transfer::share_object() to make it publicly tradeable
     let arena = Arena {
        id: object::new(ctx),
-       warrior,
+       warrior: hero,
        owner:  ctx.sender()  
     };
 
@@ -64,15 +64,15 @@ public fun battle(hero: Hero, arena: Arena, ctx: &mut TxContext) {
         // Hints:  
         // You have to emit this inside of the if else statements
     // TODO: Delete the battle place ID 
-    let Arena { id: arena_id, warrior, owner } = arena;
-    if (hero.power > warrior.power) {
+    let Arena { id, warrior, owner } = arena;
+    if (hero.hero_power() > warrior.hero_power()) {
         event::emit(ArenaCompleted{
             winner_hero_id: object::id(&hero),
             loser_hero_id: object::id(&warrior),
             timestamp: ctx.epoch_timestamp_ms(),
         });
-        transfer::transfer(hero, ctx.sender());
-        transfer::transfer(warrior, ctx.sender());
+        transfer::public_transfer(hero, ctx.sender());
+        transfer::public_transfer(warrior, ctx.sender());
 
 
     }else {
@@ -81,8 +81,8 @@ public fun battle(hero: Hero, arena: Arena, ctx: &mut TxContext) {
             loser_hero_id: object::id(&hero),
             timestamp: ctx.epoch_timestamp_ms(),
         });
-        transfer::transfer(hero, owner);
-        transfer::transfer(warrior, owner);
+        transfer::public_transfer(hero, owner);
+        transfer::public_transfer(warrior, owner);
 
 
     };

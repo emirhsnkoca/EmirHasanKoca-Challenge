@@ -36,12 +36,14 @@ public fun create_hero(name: String, image_url: String, power: u64, ctx: &mut Tx
         power
     };
 
-    let hero_metadata = HeroMetadata{
+    transfer::public_transfer(hero, ctx.sender());
+    
+    let heroMetadata = HeroMetadata{
         id: object::new(ctx),
         timestamp: ctx.epoch_timestamp_ms()
     };
 
-    transfer::freeze_object(hero_metadata);
+    transfer::freeze_object(heroMetadata);
 }
 
 
