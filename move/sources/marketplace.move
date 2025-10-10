@@ -131,6 +131,8 @@ public fun change_the_price(_: &AdminCap, list_hero: &mut ListHero, new_price: u
     // TODO: Update the listing price
         // Hints:
         // Access the price field of list_hero and update it
+    list_hero.price = new_price;
+
 }
 
 // ========= GETTER FUNCTIONS =========
