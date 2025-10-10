@@ -25,8 +25,6 @@ export const listHero = (
       tx.object(heroId),
       tx.pure.u64(priceInMist),
     ],
-  }
-
-  )
+  });
   return tx;
 };

@@ -20,7 +20,7 @@ export const buyHero = (packageId: string, listHeroId: string, priceInSui: strin
   
   const [paymentCoin] = tx.splitCoins(tx.gas, [priceInMist]);
 
-  tx.movecall({
+  tx.moveCall({
     "target": `${packageId}::marketplace::buy_hero`,
     "arguments": [
       tx.object(listHeroId),
