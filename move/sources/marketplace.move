@@ -64,6 +64,21 @@ public fun list_hero(nft: Hero, price: u64, ctx: &mut TxContext) {
         // - Set nft, price, and seller (ctx.sender()) fields
     // TODO: Emit HeroListed event with listing details (Don't forget to use object::id(&list_hero) )
     // TODO: Use transfer::share_object() to make it publicly tradeable
+        let list_hero = ListHero{
+        id : object ::new(ctx),
+        nft,
+        price,
+        seller: ctx.sender()
+    };
+
+        event::emit(HeroListed{
+        list_hero_id: object::id(&list_hero),
+        price,
+        seller: ctx.sender(), // buradan emin değilim...............
+        timestamp: ctx.epoch_timestamp_ms(),
+    });
+
+    transfer::share_object(list_hero);
 }
 
 #[allow(lint(self_transfer))]
