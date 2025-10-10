@@ -17,6 +17,16 @@ export const listHero = (
   // - Use tx.object() for the hero object
   // - Use tx.pure.u64() for the price in MIST
   // - Remember: 1 SUI = 1_000_000_000 MIST
+  const priceInMist = Number(priceInSui) * 1_000_000_000;
 
+  tx.moveCall({
+    "target": `${packageId}::marketplace::list_hero`,
+    "arguments": [
+      tx.object(heroId),
+      tx.pure.u64(priceInMist),
+    ],
+  }
+
+  )
   return tx;
 };
