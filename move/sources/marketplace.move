@@ -50,6 +50,10 @@ fun init(ctx: &mut TxContext) {
         // Hints:
         // Create AdminCap id with object::new(ctx)
     // TODO: Transfer it to the module publisher (ctx.sender()) using transfer::public_transfer() function
+    let adminCap= AdminCap{
+    id: object::new(ctx)
+};
+    transfer::public_transfer(adminCap,ctx.sender());
 }
 
 public fun list_hero(nft: Hero, price: u64, ctx: &mut TxContext) {
