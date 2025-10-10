@@ -64,5 +64,10 @@ public fun battle(hero: Hero, arena: Arena, ctx: &mut TxContext) {
         // Hints:  
         // You have to emit this inside of the if else statements
     // TODO: Delete the battle place ID 
+    let Battle = Battle {
+        id: arena_id, 
+        warrior , 
+        owner};
+        
 }
 
