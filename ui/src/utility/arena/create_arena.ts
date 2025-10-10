@@ -14,6 +14,6 @@ export const createArena = (packageId: string, heroId: string) => {
     "arguments": [
       tx.object(heroId),
     ]
-  })
+  });
   return tx;
 };
