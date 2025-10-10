@@ -117,8 +117,11 @@ public fun delist(_: &AdminCap, list_hero: ListHero) {
     // TODO: Implement admin delist functionality
         // Hints:
         // Destructure list_hero (ignore price with "price: _")
+     let ListHero {id, nft,price: _,seller} = list_hero;
     // TODO:Transfer NFT back to original seller
+    transfer::public_transfer(nft,seller);
     // TODO:Delete the listing ID (object::delete(id))
+    object::delete(id);
 }
 
 public fun change_the_price(_: &AdminCap, list_hero: &mut ListHero, new_price: u64) {
