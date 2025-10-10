@@ -74,7 +74,7 @@ public fun list_hero(nft: Hero, price: u64, ctx: &mut TxContext) {
         event::emit(HeroListed{
         list_hero_id: object::id(&list_hero),
         price,
-        seller: ctx.sender(), // buradan emin değilim...............
+        seller: ctx.sender(), 
         timestamp: ctx.epoch_timestamp_ms(),
     });
 
@@ -87,11 +87,26 @@ public fun buy_hero(list_hero: ListHero, coin: Coin<SUI>, ctx: &mut TxContext) {
     // TODO: Destructure list_hero to get id, nft, price, and seller
         // Hints:
         // let ListHero { id, nft, price, seller } = list_hero;
+    let ListHero { id, nft, price, seller } = list_hero;
     // TODO: Use assert! to verify coin value equals listing price (coin::value(&coin) == price) else abort with `EInvalidPayment`
+    assert!(coin::value(&coin) == price,EInvalidPayment);
     // TODO: Transfer coin to seller (use transfer::public_transfer() function)
+    transfer::public_transfer(coin,seller);
     // TODO: Transfer hero NFT to buyer (ctx.sender())
+    transfer::public_transfer(nft,ctx.sender());
     // TODO: Emit HeroBought event with transaction details (Don't forget to use object::uid_to_inner(&id) )
+        event::emit(HeroBought{
+        list_hero_id:object::uid_to_inner(&id),
+        price,
+        buyer: ctx.sender(),
+        seller,
+        timestamp: ctx.epoch_timestamp_ms(),
+
+    });
+
     // TODO: Delete the listing ID (object::delete(id))
+    object::delete(id);
+
 }
 
 // ========= ADMIN FUNCTIONS =========
