@@ -11,11 +11,10 @@ export const transferHero = (heroId: string, to: string) => {
     // Use "to" for the address
     // This is a simple object transfer, not a moveCall
   
-   tx.transferObjects({
-    "arguments":[
-    tx.object(heroId),
+   tx.transferObjects(
+    [tx.object(heroId)],
     tx.pure.address(to),
-    ],
-   }) 
+    
+   ) 
   return tx;
 };
